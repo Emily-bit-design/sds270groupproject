@@ -15,3 +15,7 @@ usethis::create_package(".")
 ```
 
 
+```{r}
+vars <- c("Code", "Building", "New System", "Construction Duration", "Building Spaces", "Logistics Plans Recieved", "Logistics Plans Distributed")
+```
+
