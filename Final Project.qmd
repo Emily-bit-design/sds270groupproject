@@ -4,14 +4,68 @@ format: html
 ---
 
 ```{r}
-library(usethis)
-library(devtools)
+library(readr)
+Central_Building_Conversion_Sequence_Fall_26_xlsx_Sheet1 <- read_csv("Central Building Conversion Sequence Fall 26'.xlsx - Sheet1.csv")
+View(Central_Building_Conversion_Sequence_Fall_26_xlsx_Sheet1)
 ```
+
 
 ```{r}
-#| eval: false
-# this should work if the github owner removes the hyphen from the name
-usethis::create_package(".")
-```
+library(tidyverse)
+library(lubridate)
 
+clean_data <- function(in_file = "Central Building Conversion Sequence Fall 26'.xlsx - Sheet1.csv",
+                       year = 2026) {
+  raw <- read_csv(in_file, col_types = "c", show_col_types = FALSE)
+  names(raw) <- c("code", "building", "system", "duration", "spaces",
+                  "plans_received", "plans_distributed",
+                  "enab_start", "enab_end", "enab_comments",
+                  "final_start", "final_end", "final_comments")
+
+  df <- raw |>
+    mutate(across(everything(), str_squish),
+           across(!matches("start|end"),
+                  ~ replace(.x, str_to_lower(.x) %in% c("", "-", "n/a", "unknown"), NA))) |>
+    mutate(
+      building = building |>
+        str_replace("^Unknown\\((.+?)\\??\\)$", "\\1") |>
+        str_replace_all("\\\\", "/") |>
+        str_remove("\\s*\\(.+\\)") |>
+        str_remove("\\s-\\s.+$") |>
+        str_remove("\\s+Enabling Work$"),
+      code   = str_remove(code, "\\*"),
+      system = str_replace(system, "Electical", "Electrical")
+    ) |>
+    fill(building, .direction = "down") |>
+    group_by(building) |>
+    fill(code:plans_distributed, .direction = "downup") |>
+    ungroup()
+
+  to_date <- function(x) {
+    d <- suppressWarnings(case_when(
+      str_detect(x, "^\\d{1,2}-[A-Za-z]+$|^[A-Za-z]+-\\d{2}$") ~ dmy(paste0(x, "-", year)),
+      TRUE ~ as.Date(NA)))
+    list(date = d, text = if_else(is.na(d) & !is.na(x) & x != "-", x, NA))
+  }
+
+  phase <- function(p, s, e, cmt) {
+    st <- to_date(df[[s]]); en <- to_date(df[[e]])
+    df |>
+      select(code:plans_distributed) |>
+      mutate(phase = p, start = st$date, end = en$date,
+             date_note = coalesce(st$text, en$text), comment = df[[cmt]])
+  }
+
+  clean <- bind_rows(
+      phase("Enabling","enab_start",  "enab_end",  "enab_comments"),
+      phase("Final Connection", "final_start", "final_end", "final_comments")
+    ) |>
+    filter(!if_all(c(start, end, date_note, comment), is.na))
+
+  write_csv(clean, "schedule_clean.csv", na = "")
+  print(clean, n = Inf)
+}
+
+clean_data()
+```
 
