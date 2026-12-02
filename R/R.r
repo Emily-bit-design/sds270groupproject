@@ -1,19 +1,38 @@
----
-title: "Final Project"
-format: html
----
+#' @keywords internal
+"_PACKAGE"
 
-```{r}
-library(readr)
-Central_Building_Conversion_Sequence_Fall_26_xlsx_Sheet1 <- read_csv("Central Building Conversion Sequence Fall 26'.xlsx - Sheet1.csv")
-View(Central_Building_Conversion_Sequence_Fall_26_xlsx_Sheet1)
-```
+#' @importFrom dplyr mutate across everything matches group_by ungroup
+#'   select filter bind_rows if_all coalesce case_when if_else
+#' @importFrom stringr str_squish str_to_lower str_replace str_replace_all
+#'   str_remove str_detect
+#' @importFrom lubridate dmy
+#' @importFrom readr read_csv write_csv
+#' @importFrom tidyr fill
+NULL
 
 
-```{r}
-library(tidyverse)
-library(lubridate)
-
+#' Clean and reshape a building conversion schedule
+#'
+#' Reads the geothermal building conversion schedule file, standardizes text
+#' and building names, and fills missing building information. Reshapes
+#' enabling and final connection work into separate rows, attempts to convert
+#' schedule dates, and retains unparsed date text as notes. Removes rows with
+#' no phase information.
+#'
+#' As a side effect, writes `schedule_clean.csv` to the working directory and
+#' prints the cleaned data.
+#'
+#' @param in_file Path to the building conversion schedule CSV file.
+#' @param year Integer. Default year used when parsing dates that omit a year.
+#'
+#' @return A tibble containing the cleaned schedule, returned invisibly.
+#'
+#' @examples
+#' \dontrun{
+#' clean_data("my_schedule.csv", year = 2026)
+#' }
+#'
+#' @export
 clean_data <- function(in_file = "Central Building Conversion Sequence Fall 26'.xlsx - Sheet1.csv",
                        year = 2026) {
   raw <- read_csv(in_file, col_types = "c", show_col_types = FALSE)
@@ -57,15 +76,13 @@ clean_data <- function(in_file = "Central Building Conversion Sequence Fall 26'.
   }
 
   clean <- bind_rows(
-      phase("Enabling","enab_start",  "enab_end",  "enab_comments"),
-      phase("Final Connection", "final_start", "final_end", "final_comments")
-    ) |>
+    phase("Enabling","enab_start",  "enab_end",  "enab_comments"),
+    phase("Final Connection", "final_start", "final_end", "final_comments")
+  ) |>
     filter(!if_all(c(start, end, date_note, comment), is.na))
 
   write_csv(clean, "schedule_clean.csv", na = "")
   print(clean, n = Inf)
 }
 
-clean_data()
-```
 
