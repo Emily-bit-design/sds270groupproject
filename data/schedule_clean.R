@@ -6,9 +6,17 @@
 #' A data frame with 144 rows and 12 columns:
 #' \describe{
 #'   \item{code}{Abbreviation indicating the type of building. A is Academic/Admin, R is Residential, C is Community, and F is ?}
-#'   \item{iso2, iso3}{2 & 3 letter ISO country codes}
-#'   \item{year}{Year}
+#'   \item{building}{Building name}
+#'   \item{system}{?}
+#'   \item{duration}{Duration}
+#'   \item{spaces}{?}
+#'   \item{plans_received}{If and when plans were received}
+#'   \item{plans_distributed}{If and when plans were distributed}
+#'   \item{phase}{?}
+#'   \item{start, end}{Start and end dates (planned or actual?)}
+#'   \item{date_note}{Any notes about the dates}
+#'   \item{comment}{Miscellaneous information}
 #'   ...
 #' }
-#' @source <https://www.who.int/teams/global-tuberculosis-programme/data>
-"who"
+#' @source <https://img1.wsimg.com/blobby/go/215d2dcf-1e9c-4199-bb30-bc36c1035d53/Central%20Building%20Conversion%20Sequence%20Fall%2026'.pdf>
+"Smith Geothermal Project"
