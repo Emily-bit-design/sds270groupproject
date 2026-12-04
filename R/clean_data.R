@@ -1,16 +1,7 @@
-#' @keywords internal
-"_PACKAGE"
-
-#' @importFrom dplyr mutate across everything matches group_by ungroup
-#'   select filter bind_rows if_all coalesce case_when if_else
-#' @importFrom stringr str_squish str_to_lower str_replace str_replace_all
-#'   str_remove str_detect
-#' @importFrom lubridate dmy
-#' @importFrom readr read_csv write_csv
-#' @importFrom tidyr fill
-NULL
-
-
+#' @title clean_data(): Clean and import the original geothermal dataset
+#' @description
+#' A short description...
+#' 
 #' Clean and reshape a building conversion schedule
 #'
 #' Reads the geothermal building conversion schedule file, standardizes text
@@ -21,7 +12,13 @@ NULL
 #'
 #' As a side effect, writes `schedule_clean.csv` to the working directory and
 #' prints the cleaned data.
-#'
+#' @importFrom dplyr mutate across everything matches group_by ungroup
+#'   select filter bind_rows if_all coalesce case_when if_else
+#' @importFrom stringr str_squish str_to_lower str_replace str_replace_all
+#'   str_remove str_detect
+#' @importFrom lubridate dmy
+#' @importFrom readr read_csv write_csv
+#' @importFrom tidyr fill
 #' @param in_file Path to the building conversion schedule CSV file.
 #' @param year Integer. Default year used when parsing dates that omit a year.
 #'

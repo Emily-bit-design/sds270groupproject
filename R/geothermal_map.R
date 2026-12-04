@@ -2,7 +2,6 @@
 #' @description description
 #' @details if needed
 #' @param date description
-#' @import
 #' @returns description
 #' @examples
 #' # example code
