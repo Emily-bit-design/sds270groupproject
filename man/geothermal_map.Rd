@@ -4,7 +4,7 @@
 \alias{geothermal_map}
 \title{title}
 \usage{
-geothermal_map(date = 2026 - 9 - 3)
+geothermal_map()
 }
 \arguments{
 \item{date}{description}

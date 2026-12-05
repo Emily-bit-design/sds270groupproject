@@ -12,7 +12,8 @@ Imports:
     lubridate,
     readr,
     stringr,
-    tidyr
+    tidyr,
+    leaflet
 Depends: 
     R (>= 3.5)
 LazyData: true
