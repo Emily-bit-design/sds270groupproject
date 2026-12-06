@@ -6,9 +6,6 @@
 \usage{
 geothermal_map()
 }
-\arguments{
-\item{date}{description}
-}
 \value{
 description
 }
