@@ -14,7 +14,7 @@ bar(data, x, ...)
 \item{...}{Additional arguments passed to \code{\link[ggplot2:geom_bar]{ggplot2::geom_bar()}}.}
 }
 \value{
-A bar graph
+A \code{ggplot} object.
 }
 \description{
 A short description...

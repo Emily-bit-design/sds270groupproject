@@ -8,7 +8,7 @@
 #' @param data A data frame (e.g. output of [clean_data()]).
 #' @param x Character string naming the column to plot on the x-axis.
 #' @param ... Additional arguments passed to [ggplot2::geom_bar()].
-#' @return A bar graph
+#' @return A `ggplot` object.
 #'
 #' @examples
 #' \dontrun{

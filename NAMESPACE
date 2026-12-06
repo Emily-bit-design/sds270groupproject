@@ -2,6 +2,7 @@
 
 export(bar)
 export(clean_data)
+export(pie_chart)
 importFrom(dplyr,
   across,
   bind_rows,
@@ -20,8 +21,11 @@ importFrom(dplyr,
 importFrom(ggplot2,
   aes,
   coord_flip,
+  coord_polar,
   geom_bar,
-  theme_minimal
+  ggplot,
+  theme_minimal,
+  theme_void
 )
 importFrom(lubridate,dmy)
 importFrom(readr,
