@@ -2,20 +2,19 @@
 % Please edit documentation in R/geothermal_map.R
 \name{geothermal_map}
 \alias{geothermal_map}
-\title{title}
+\title{geothermal_map}
 \usage{
 geothermal_map()
 }
 \value{
-description
+An interactive map of the Smith College Geothermal Project
 }
 \description{
-description
-}
-\details{
-if needed
+A function that creates an interactive map of the Smith Geothermal Project.
 }
 \examples{
-# example code
+\dontrun{
+geothermal_map()
+}
 
 }
