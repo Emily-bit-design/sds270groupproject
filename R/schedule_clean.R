@@ -1,0 +1,24 @@
+#' Smith College Geothermal Project Schedule
+#'
+#' A cleaned version of data about the schedule of renovations for the Smith College Geothermal Project. The data include names of buildings, systems to be installed, dates of installation, duration, and more construction details. 
+#'
+#' @format ## `schedule_clean`
+#' A data frame with 144 rows and 12 columns:
+#' \describe{
+#'   \item{code}{Abbreviation indicating the type of building. A is Academic/Admin, R is Residential, C is Community, and F is ?}
+#'   \item{building}{Building name}
+#'   \item{system}{?}
+#'   \item{duration}{Duration}
+#'   \item{spaces}{?}
+#'   \item{plans_received}{If and when plans were received}
+#'   \item{plans_distributed}{If and when plans were distributed}
+#'   \item{phase}{?}
+#'   \item{start, end}{Start and end dates (planned or actual?)}
+#'   \item{date_note}{Any notes about the dates}
+#'   \item{comment}{Miscellaneous information}
+#'   ...
+#' }
+#' Smith Geothermal Project
+#'
+#' @source <https://img1.wsimg.com/blobly/.../Central%20Building%20Conversion%20Sequence%20Fall%2026.pdf>
+#' @export
