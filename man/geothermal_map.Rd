@@ -4,7 +4,12 @@
 \alias{geothermal_map}
 \title{geothermal_map}
 \usage{
-geothermal_map()
+geothermal_map(end_date = as.Date("2026-09-03"), include_na_end_date = TRUE)
+}
+\arguments{
+\item{end_date}{The date by which all mapped buildings will have their geothermal project done. Must be a date object or object that can be coerced to date. By default, 2026-09-03.}
+
+\item{include_na_end_date}{Logical. Whether to map buildings for which the end date is NA.}
 }
 \value{
 An interactive map of the Smith College Geothermal Project
@@ -15,6 +20,8 @@ A function that creates an interactive map of the Smith Geothermal Project.
 \examples{
 \dontrun{
 geothermal_map()
+geothermal_map(end_date = "2026-02-27")
+geothermal_map(end_date = "2026-02-27", include_na_end_date = FALSE)
 }
 
 }
