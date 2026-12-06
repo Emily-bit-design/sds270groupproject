@@ -8,3 +8,12 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.1
+Imports: 
+    dplyr,
+    lubridate,
+    readr,
+    stringr,
+    tidyr
+Depends: 
+    R (>= 3.5)
+LazyData: true
