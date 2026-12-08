@@ -5,7 +5,7 @@
 \title{clean_data(): Clean and import the original geothermal dataset}
 \usage{
 clean_data(
-  in_file = "Central Building Conversion Sequence Fall 26'.xlsx - Sheet1.csv",
+  in_file = "data_raw/Central_Building_Conversion_Sequence_Fall_26'.xlsx_Sheet1.csv",
   year = 2026
 )
 }
