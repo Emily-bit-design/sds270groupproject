@@ -18,6 +18,8 @@ geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date
     end_date <- as.Date(end_date)
   }
   
+  smith_college_sf <- sf::st_as_sf(smith_college_sf)
+  
   smith_geothermal_sf <- smith_college_sf |>
     dplyr::select(RefName, geometry) |>
     dplyr::right_join(schedule_clean, dplyr::join_by(RefName == building)) |>
