@@ -13,7 +13,8 @@ Imports:
     readr,
     stringr,
     tidyr,
-    leaflet
+    leaflet,
+    sf
 Depends: 
     R (>= 3.5)
 LazyData: true

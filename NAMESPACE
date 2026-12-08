@@ -2,6 +2,7 @@
 
 export(clean_data)
 import(leaflet)
+import(sf)
 importFrom(dplyr,
   across,
   bind_rows,

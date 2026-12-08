@@ -1,6 +1,7 @@
 #' @title geothermal_map
 #' @description A function that creates an interactive map of the Smith Geothermal Project.
 #' @import leaflet
+#' @import sf
 #' @returns An interactive map of the Smith College Geothermal Project
 #' @param end_date The date by which all mapped buildings will have their geothermal project done. Must be a date object or object that can be coerced to date. By default, 2026-09-03.
 #' @param include_na_end_date Logical. Whether to map buildings for which the end date is NA.
