@@ -21,4 +21,4 @@
 #' Smith Geothermal Project
 #'
 #' @source <https://img1.wsimg.com/blobly/.../Central%20Building%20Conversion%20Sequence%20Fall%2026.pdf>
-#' @export
+"schedule_clean"
