@@ -1,10 +1,17 @@
-Package: sds270package
+Package: smithgeoth
 Title: Smith College Geothermal Construction Schedule Data, Graphs and Map
 Version: 0.0.0.9000
-Authors@R: 
-    person("Emily", "Xu", , "exu57@smith.edu", role = c("aut", "cre"))
-    person("Wenxuan", "Qu", , "wqu@smith.edu", role = c("aut", "cre"))
-    person("Sally", "Geoghegan", "sgeoghegan@smith.edu", role = c("aut", "cre"))
+Authors@R: c(
+    person("Emily", "Xu",
+           email = "exu57@smith.edu",
+           role = c("aut", "cre")),
+    person("Wenxuan", "Qu",
+           email = "wqu@smith.edu",
+           role = "ctb"),
+    person("Sally", "Geoghegan",
+           email = "sgeoghegan@smith.edu",
+           role = "ctb"))
+Maintainer: Emily Xu <exu57@smith.edu>
 Description: Provides cleaned schedule data for the Smith College
     geothermal construction project and a tool for cleaning and visualizing
     the data. The functions include scatter plots, box plots, bar charts, and histograms

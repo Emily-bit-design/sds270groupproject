@@ -5,3 +5,4 @@
 ^desktop\.ini$
 ^schedule_clean\.csv$
 ^sds270groupproject\.Rproj$
+^README\.Rmd$
