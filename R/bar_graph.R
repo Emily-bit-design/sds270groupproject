@@ -17,12 +17,10 @@
 #' }
 #'
 #' @export
-bar <- function(data, x, ...){
-  ggplot2::ggplot(
-    data = data,
-    mapping = aes(x = .data[[x]])
-  ) +
-    geom_bar(...) +
-    theme_minimal() +
-    coord_flip()
+bar <- function(data, x, title = NULL, xlab = NULL, ylab = NULL, ...) {
+  ggplot2::ggplot(data, ggplot2::aes(x = .data[[x]])) +
+    ggplot2::geom_bar(...) +
+    ggplot2::labs(title = title, x = xlab, y = ylab) +
+    ggplot2::theme_minimal() +
+    ggplot2::coord_flip()
 }
