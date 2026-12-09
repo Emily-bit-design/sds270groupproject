@@ -23,5 +23,4 @@ geothermal_map()
 geothermal_map(end_date = "2026-02-27")
 geothermal_map(end_date = "2026-02-27", include_na_end_date = FALSE)
 }
-
 }

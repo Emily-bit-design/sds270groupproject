@@ -11,10 +11,10 @@
 #' geothermal_map(end_date = "2026-02-27")
 #' geothermal_map(end_date = "2026-02-27", include_na_end_date = FALSE)
 #' }
-#' 
+#' @export
 geothermal_map <- function(end_date = as.Date("2026-09-03"), include_na_end_date = TRUE) {
   #create an interactive map of smith college geothermal project
-  library(leaflet)
+  requireNamespace("leaflet")
   if(!lubridate::is.Date(end_date)) {
     end_date <- as.Date(end_date)
   }
