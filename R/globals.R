@@ -4,5 +4,8 @@ utils::globalVariables(c(
   "plans_distributed",
   "start",
   "end",
-  "date_note"
+  "date_note",
+  "RefName",
+  "geometry",
+  "schedule_clean"
 ))
