@@ -1,9 +1,10 @@
-^sds270groupproject\.Rproj$
-^\.Rproj\.user$
-^LICENSE\.md$
+^sds270groupproject.Rproj$
+^.Rproj.user$
+^LICENSE.md$
+^README.Rmd$
 ^data-raw$
-^desktop\.ini$
-^schedule_clean\.csv$
-^sds270groupproject\.Rproj$
-^README\.Rmd$
+^desktop.ini$
+^schedule_clean.csv$
 ^Campus_Buildings_2026$
+^doc$
+^Meta$

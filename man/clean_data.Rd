@@ -2,38 +2,23 @@
 % Please edit documentation in R/clean_data.R
 \name{clean_data}
 \alias{clean_data}
-\title{clean_data(): Clean and import the original geothermal dataset}
+\title{Clean and import the original geothermal dataset}
 \usage{
 clean_data(
-  in_file = "data_raw/Central_Building_Conversion_Sequence_Fall_26'.xlsx_Sheet1.csv",
+  in_file = system.file("extdata", "data_raw",
+    "central_building_conversion_sequence_fall26.csv", package = "smithgeoth"),
   year = 2026
 )
 }
 \arguments{
-\item{in_file}{Path to the building conversion schedule CSV file.}
+\item{in_file}{Path to the original geothermal schedule CSV file.}
 
-\item{year}{Integer. Default year used when parsing dates that omit a year.}
+\item{year}{Year used to interpret the construction schedule.}
 }
 \value{
-A tibble containing the cleaned schedule, returned invisibly.
+A cleaned tibble containing the geothermal construction schedule.
 }
 \description{
-A short description...
-
-Clean and reshape a building conversion schedule
-
-Reads the geothermal building conversion schedule file, standardizes text
-and building names, and fills missing building information. Reshapes
-enabling and final connection work into separate rows, attempts to convert
-schedule dates, and retains unparsed date text as notes. Removes rows with
-no phase information.
-
-As a side effect, writes \code{schedule_clean.csv} to the working directory and
-prints the cleaned data.
-}
-\examples{
-\dontrun{
-clean_data("my_schedule.csv", year = 2026)
-}
-
+Imports the original geothermal construction schedule, cleans and
+reshapes the data, and returns a cleaned tibble.
 }
