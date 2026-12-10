@@ -5,7 +5,8 @@
 \title{clean_data(): Clean and import the original geothermal dataset}
 \usage{
 clean_data(
-  in_file = "data_raw/Central_Building_Conversion_Sequence_Fall_26'.xlsx_Sheet1.csv",
+  in_file = system.file("extdata", "data_raw",
+    "central_building_conversion_sequence_fall26.csv", package = "smithgeoth"),
   year = 2026
 )
 }

@@ -24,6 +24,7 @@ importFrom(ggplot2,
   coord_polar,
   geom_bar,
   ggplot,
+  labs,
   theme_minimal,
   theme_void
 )

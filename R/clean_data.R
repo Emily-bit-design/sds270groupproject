@@ -30,7 +30,12 @@
 #' }
 #'
 #' @export
-clean_data <- function(in_file = "data_raw/Central_Building_Conversion_Sequence_Fall_26'.xlsx_Sheet1.csv",
+clean_data <- function(
+    in_file = system.file(
+      "extdata", "data_raw",
+      "central_building_conversion_sequence_fall26.csv",
+      package = "smithgeoth"
+    ),
                        year = 2026) {
   raw <- read_csv(in_file, col_types = "c", show_col_types = FALSE)
   names(raw) <- c("code", "building", "system", "duration", "spaces",

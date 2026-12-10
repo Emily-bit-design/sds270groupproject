@@ -4,12 +4,18 @@
 \alias{bar}
 \title{bar(): Plot bar graph for Smith geothermal data}
 \usage{
-bar(data, x, ...)
+bar(data, x, title = NULL, xlab = NULL, ylab = NULL, ...)
 }
 \arguments{
 \item{data}{A data frame (e.g. output of \code{\link[=clean_data]{clean_data()}}).}
 
 \item{x}{Character string naming the column to plot on the x-axis.}
+
+\item{title}{Optional character. Plot title. \code{NULL} (default) omits it.}
+
+\item{xlab}{Optional character. x-axis label. \code{NULL} (default) omits it.}
+
+\item{ylab}{Optional character. y-axis label. \code{NULL} (default) omits it.}
 
 \item{...}{Additional arguments passed to \code{\link[ggplot2:geom_bar]{ggplot2::geom_bar()}}.}
 }
@@ -17,14 +23,6 @@ bar(data, x, ...)
 A \code{ggplot} object.
 }
 \description{
-A short description...
 Draws a bar chart of counts for a categorical column in the cleaned
 geothermal schedule, flipping coordinates for readability.
-}
-\examples{
-\dontrun{
-geothermal <- clean_data() 
-bar(geothermal, "system")
-}
-
 }
