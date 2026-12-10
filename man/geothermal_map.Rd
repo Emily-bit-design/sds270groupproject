@@ -2,23 +2,25 @@
 % Please edit documentation in R/geothermal_map.R
 \name{geothermal_map}
 \alias{geothermal_map}
-\title{title}
+\title{geothermal_map}
 \usage{
-geothermal_map(date = 2026 - 9 - 3)
+geothermal_map(end_date = as.Date("2026-09-03"), include_na_end_date = TRUE)
 }
 \arguments{
-\item{date}{description}
+\item{end_date}{The date by which all mapped buildings will have their geothermal project done. Must be a date object or object that can be coerced to date. By default, 2026-09-03.}
+
+\item{include_na_end_date}{Logical. Whether to map buildings for which the end date is NA.}
 }
 \value{
-description
+An interactive map of the Smith College Geothermal Project
 }
 \description{
-description
-}
-\details{
-if needed
+A function that creates an interactive map of the Smith Geothermal Project.
 }
 \examples{
-# example code
-
+\dontrun{
+geothermal_map()
+geothermal_map(end_date = "2026-02-27")
+geothermal_map(end_date = "2026-02-27", include_na_end_date = FALSE)
+}
 }
