@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(sds270package)
+library(smithgeoth)
 
-test_check("sds270package")
+test_check("smithgeoth")

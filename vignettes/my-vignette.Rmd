@@ -15,7 +15,7 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup}
-library(sds270package)
+library(smithgeoth)
 ```
 # smithgeoth package
 ## Summary
@@ -33,7 +33,7 @@ Some of the functions include :
 You can install the development version of ‘’ from Github
 
 ```{r, eval=FALSE}
-remotes::install_github("Emily-bit-design/sds270groupproject")
+remotes::install_github("Emily-bit-design/smithgeoth")
 ```
 
 ## Data Sets Included
@@ -42,7 +42,7 @@ smith_college_sf: a shapefile containing all buildings on Smith College’s camp
 
 ## Basic Usage
 ```{r}
-library(sds270package)
+library(smithgeoth)
 library(dplyr)
 library(lubridate)
 library(readr)
