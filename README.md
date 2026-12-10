@@ -59,11 +59,14 @@ library(smithgeoth)
 ### Mapping the Geothermal Project
 
 `geothermal_map()` creates an interactive map of the geothermal project.
-By default, it includes all buildings.
+By default, it includes all buildings. The README displays static
+previews; run the code in R to use the interactive maps.
 
 ``` r
 smithgeoth::geothermal_map()
 ```
+
+<img src="man/figures/README-campus-map-1.png" alt="" width="100%" />
 
 Use `end_date` to filter buildings by their geothermal work end dates.
 
@@ -71,15 +74,7 @@ Use `end_date` to filter buildings by their geothermal work end dates.
 smithgeoth::geothermal_map(end_date = "2026-02-27")
 ```
 
-Buildings with missing end dates are included by default. To exclude
-them:
-
-``` r
-geothermal_map(
-  end_date = "2026-02-27",
-  include_na_end_date = FALSE
-)
-```
+<img src="man/figures/README-filtered-map-1.png" alt="" width="100%" />
 
 ### Graphing the Geothermal Project
 
@@ -90,12 +85,16 @@ with a separate linear trend line for each construction phase.
 smithgeoth::plot_schedule_scatter(smithgeoth::schedule_clean)
 ```
 
+<img src="man/figures/README-scatter-plot-1.png" alt="" width="100%" />
+
 `plot_schedule_box()` compares scheduled durations across construction
 phases using box plots and jittered points.
 
 ``` r
 smithgeoth::plot_schedule_box(smithgeoth::schedule_clean)
 ```
+
+<img src="man/figures/README-box-plot-1.png" alt="" width="100%" />
 
 ## Contributors
 
