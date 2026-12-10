@@ -16,5 +16,7 @@
 #'   \item{date_note}{Any notes about the dates}
 #'   \item{comment}{Miscellaneous information}
 #' }
-#' @source <https://img1.wsimg.com/blobby/go/215d2dcf-1e9c-4199-bb30-bc36c1035d53/Central%20Building%20Conversion%20Sequence%20Fall%2026'.pdf>
+#' Smith Geothermal Project
+#'
+#' @source <https://img1.wsimg.com/blobly/.../Central%20Building%20Conversion%20Sequence%20Fall%2026.pdf>
 "schedule_clean"

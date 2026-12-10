@@ -1,4 +1,8 @@
 ^sds270groupproject\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
-^data-raw$
+^data_raw$
+^desktop\.ini$
+^schedule_clean\.csv$
+^sds270groupproject\.Rproj$
+^README\.Rmd$
