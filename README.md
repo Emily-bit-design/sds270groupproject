@@ -62,13 +62,13 @@ library(smithgeoth)
 By default, it includes all buildings.
 
 ``` r
-geothermal_map()
+smithgeoth::geothermal_map()
 ```
 
 Use `end_date` to filter buildings by their geothermal work end dates.
 
 ``` r
-geothermal_map(end_date = "2026-02-27")
+smithgeoth::geothermal_map(end_date = "2026-02-27")
 ```
 
 Buildings with missing end dates are included by default. To exclude
@@ -87,14 +87,14 @@ geothermal_map(
 with a separate linear trend line for each construction phase.
 
 ``` r
-plot_schedule_scatter(schedule_clean)
+smithgeoth::plot_schedule_scatter(smithgeoth::schedule_clean)
 ```
 
 `plot_schedule_box()` compares scheduled durations across construction
 phases using box plots and jittered points.
 
 ``` r
-plot_schedule_box(schedule_clean)
+smithgeoth::plot_schedule_box(smithgeoth::schedule_clean)
 ```
 
 ## Contributors
