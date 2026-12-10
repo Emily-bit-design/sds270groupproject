@@ -3,6 +3,9 @@
 export(clean_data)
 export(plot_schedule_box)
 export(plot_schedule_scatter)
+export(geothermal_map)
+import(leaflet)
+import(sf)
 importFrom(dplyr,
   across,
   bind_rows,
