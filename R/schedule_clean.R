@@ -2,7 +2,8 @@
 #'
 #' A cleaned version of data about the schedule of renovations for the Smith College Geothermal Project. The data include names of buildings, systems to be installed, dates of installation, duration, and more construction details. 
 #'
-#' @format A data frame with 144 rows and 12 columns:
+#' @format ## `schedule_clean`
+#' A data frame with 144 rows and 12 columns:
 #' \describe{
 #'   \item{code}{Abbreviation indicating the type of building. A is Academic/Admin, R is Residential, C is Community, and F is ?}
 #'   \item{building}{Building name}
@@ -15,8 +16,7 @@
 #'   \item{start, end}{Start and end dates (planned or actual?)}
 #'   \item{date_note}{Any notes about the dates}
 #'   \item{comment}{Miscellaneous information}
+#'   ...
 #' }
-#' Smith Geothermal Project
-#'
-#' @source <https://img1.wsimg.com/blobly/.../Central%20Building%20Conversion%20Sequence%20Fall%2026.pdf>
+#' @source <https://img1.wsimg.com/blobby/go/215d2dcf-1e9c-4199-bb30-bc36c1035d53/Central%20Building%20Conversion%20Sequence%20Fall%2026'.pdf>
 "schedule_clean"
