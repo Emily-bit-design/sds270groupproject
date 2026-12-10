@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(smithgeoth)         
+library(smithgeoth)
 
-test_check("smithgeoth") 
+test_check("smithgeoth")

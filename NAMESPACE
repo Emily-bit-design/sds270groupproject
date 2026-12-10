@@ -2,7 +2,12 @@
 
 export(bar)
 export(clean_data)
+export(geothermal_map)
 export(pie_chart)
+export(plot_schedule_box)
+export(plot_schedule_scatter)
+import(leaflet)
+import(sf)
 importFrom(dplyr,
   across,
   bind_rows,

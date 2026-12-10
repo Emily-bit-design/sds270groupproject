@@ -1,34 +1,23 @@
-#' @title clean_data(): Clean and import the original geothermal dataset
+#' @title Clean and import the original geothermal dataset
+#'
 #' @description
-#' A short description...
-#' 
-#' Clean and reshape a building conversion schedule
+#' Imports the original geothermal construction schedule, cleans and
+#' reshapes the data, and returns a cleaned tibble.
 #'
-#' Reads the geothermal building conversion schedule file, standardizes text
-#' and building names, and fills missing building information. Reshapes
-#' enabling and final connection work into separate rows, attempts to convert
-#' schedule dates, and retains unparsed date text as notes. Removes rows with
-#' no phase information.
+#' @param in_file Path to the original geothermal schedule CSV file.
+#' @param year Year used to interpret the construction schedule.
 #'
-#' As a side effect, writes `schedule_clean.csv` to the working directory and
-#' prints the cleaned data.
-#' @importFrom dplyr mutate across everything matches group_by ungroup
-#'   select filter bind_rows if_all coalesce case_when if_else
-#' @importFrom stringr str_squish str_to_lower str_replace str_replace_all
-#'   str_remove str_detect
-#' @importFrom lubridate dmy
+#' @return A cleaned tibble containing the geothermal construction schedule.
+#'
+#' @importFrom dplyr
+#'   across bind_rows case_when coalesce everything
+#'   filter group_by if_all if_else matches mutate
+#'   select ungroup
 #' @importFrom readr read_csv write_csv
+#' @importFrom lubridate dmy
+#' @importFrom stringr str_detect str_remove str_replace str_replace_all str_squish str_to_lower
 #' @importFrom tidyr fill
-#' @param in_file Path to the building conversion schedule CSV file.
-#' @param year Integer. Default year used when parsing dates that omit a year.
-#'
-#' @return A tibble containing the cleaned schedule, returned invisibly.
-#'
-#' @examples
-#' \dontrun{
-#' clean_data("my_schedule.csv", year = 2026)
-#' }
-#'
+#' @importFrom rlang .data
 #' @export
 clean_data <- function(
     in_file = system.file(
@@ -85,6 +74,7 @@ clean_data <- function(
 
   write_csv(clean, "schedule_clean.csv", na = "")
   print(clean, n = Inf)
+  invisible(clean)
 }
 
 
